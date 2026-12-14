@@ -1,0 +1,2 @@
+# SPA shell fallback — existing static files (/kits, /premium-logins, assets) win first
+/*    /index.html   200

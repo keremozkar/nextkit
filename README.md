@@ -1,5 +1,7 @@
 # Frontend Joe · Pattern Lab
 
+**Canlı:** [https://next.keremozkar.com](https://next.keremozkar.com) · Cloudflare Pages (`main` push → otomatik deploy)
+
 Instagram [@frontendjoe](https://www.instagram.com/frontendjoe) + yüksek yıldızlı UI kit’lerini tek yerde toplar:
 
 - **React Bits** — 171 bileşen, 4 grup (Text Animations · Animations · Components · Backgrounds)
