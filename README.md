@@ -13,8 +13,24 @@ Instagram [@frontendjoe](https://www.instagram.com/frontendjoe) + yüksek yıld�
 - Canlı önizleme + **Copy kod** / **Copy uyarla prompt**
 - Arama: **tüm katalogda** (ör. `login`)
 - Cursor **MD skill**
+- **Skills kataloğu** — ~179 premium yetenek (güvenlik → UI/UX → renk → beyin fırtınası → SEO/GEO/AEO → backend → marketing). Tekrar arama yok.
 
 > Instagram scrape yok. Kaynaklar GitHub’dan yerelleştirildi.
+
+## Skills kataloğu (Cursor)
+
+Yerel havuz — web’de skill aramaya gerek yok:
+
+| Dosya | Ne işe yarar |
+| --- | --- |
+| [`.cursor/skills/CATALOG.md`](.cursor/skills/CATALOG.md) | A–Z kalıcı katalog |
+| [`.cursor/skills/AGENT-PROMPT.md`](.cursor/skills/AGENT-PROMPT.md) | Diğer agent’lara yapıştır |
+| [`.cursor/skills/skills-router/SKILL.md`](.cursor/skills/skills-router/SKILL.md) | Intent → skill |
+| `.cursor/skills/*/SKILL.md` | Skill’ler |
+| `.agents/skills/` | Claude/Codex aynası |
+| [`AGENTS.md`](AGENTS.md) | Agent giriş |
+
+Örnek: renk → `color-system` · brainstorm → `brainstorming` · güvenlik → `threat-modeling` · UI → `frontend-design` · GEO → `geo-optimization` · skill yaz → `skill-author`
 
 ## Bilgisayarına al
 
