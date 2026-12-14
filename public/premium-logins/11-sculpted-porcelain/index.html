@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sculpted Porcelain — Minimal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gx: 24%;
+      --gy: 18%;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: #1e201f;
+      background:
+        radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.65), transparent 58%),
+        linear-gradient(180deg, #efece5, #e7e3db);
+    }
+    .slab {
+      --sx: 10px;
+      --sy: 12px;
+      --hx: -8px;
+      --hy: -10px;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 28px;
+      padding: 28px;
+      background: linear-gradient(155deg, #f6f4ef, #edeae3 65%, #e8e4dc);
+      border: 1px solid rgba(30, 32, 31, 0.12);
+      box-shadow:
+        var(--sx) var(--sy) 28px rgba(178, 172, 161, 0.56),
+        var(--hx) var(--hy) 24px rgba(255, 255, 255, 0.88),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+    .slab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #52504b;
+    }
+    .pip {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1d7857;
+      box-shadow: 0 0 0 3px rgba(29, 120, 87, 0.14);
+    }
+    .groove {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border-radius: 999px;
+      background: #e6e2da;
+      box-shadow: inset 2px 3px 6px rgba(170, 164, 153, 0.55), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+    }
+    .groove-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      border-radius: 999px;
+      background: linear-gradient(160deg, #faf8f4, #ebe7df);
+      box-shadow: 2px 2px 6px rgba(165, 159, 148, 0.5), -1px -1px 4px rgba(255, 255, 255, 0.9);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .groove[data-mode="signup"] .groove-thumb {
+      transform: translateX(100%);
+    }
+    .groove button {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      padding: 6px 12px;
+      font: 600 12px/1 "DM Sans", sans-serif;
+      color: #52504b;
+      cursor: pointer;
+    }
+    .groove button[aria-pressed="true"] {
+      color: #1e201f;
+    }
+    .dial-wrap {
+      display: grid;
+      place-items: center;
+      margin: 6px 0 14px;
+    }
+    .dial {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #e6e2da;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 3px 4px 8px rgba(170, 164, 153, 0.55), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+    }
+    .detents {
+      position: absolute;
+      inset: 0;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .detent {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      margin-left: -2px;
+      border-radius: 50%;
+      background: rgba(30, 32, 31, 0.18);
+      transform-origin: 2px 28px;
+      transform: rotate(calc(var(--i) * 45deg));
+    }
+    .detent.is-on {
+      background: #1d7857;
+      box-shadow: 0 0 6px rgba(29, 120, 87, 0.5);
+    }
+    .dial-cap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(155deg, #f6f4ef, #e7e3db);
+      display: grid;
+      place-items: center;
+      color: #52504b;
+      box-shadow: 3px 4px 8px rgba(170, 164, 153, 0.5), -2px -2px 6px rgba(255, 255, 255, 0.9);
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      text-align: center;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: #52504b;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #52504b;
+    }
+    .well {
+      margin-bottom: 14px;
+      border-radius: 13px;
+      background: #e6e2da;
+      box-shadow: inset 3px 4px 7px rgba(168, 162, 151, 0.52), inset -2px -3px 6px rgba(255, 255, 255, 0.85);
+    }
+    .well input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 13px;
+      background: transparent;
+      font: 500 14px "DM Sans", sans-serif;
+      color: #1e201f;
+      outline: none;
+    }
+    .well input:-webkit-autofill {
+      -webkit-text-fill-color: #1e201f;
+      -webkit-box-shadow: 0 0 0 1000px #e6e2da inset;
+      transition: background-color 999999s ease-in-out 0s;
+    }
+    .signup-only[hidden] {
+      display: none;
+    }
+    .msg {
+      min-height: 18px;
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #1d7857;
+      text-align: center;
+    }
+    .msg.is-err {
+      color: #a43b33;
+    }
+    .submit-btn {
+      width: 100%;
+      height: 46px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 14px;
+      background: linear-gradient(155deg, #f6f4ef, #e8e4dc);
+      font: 600 14px "DM Sans", sans-serif;
+      color: #1e201f;
+      cursor: pointer;
+      box-shadow: var(--sx) var(--sy) 18px rgba(172, 166, 155, 0.5), var(--hx) var(--hy) 14px rgba(255, 255, 255, 0.88);
+    }
+    .submit-btn:active {
+      box-shadow: inset 3px 4px 8px rgba(168, 162, 151, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <section class="slab" id="slab">
+    <div class="slab-top">
+      <div class="wordmark"><span class="pip"></span>PORCELAIN</div>
+      <div class="groove" id="groove" data-mode="signin">
+        <span class="groove-thumb"></span>
+        <button type="button" data-mode="signin" aria-pressed="true">Sign In</button>
+        <button type="button" data-mode="signup" aria-pressed="false">Sign Up</button>
+      </div>
+    </div>
+    <div class="dial-wrap">
+      <div class="dial">
+        <div class="detents" id="detents">
+          <span class="detent" style="--i:0"></span>
+          <span class="detent" style="--i:1"></span>
+          <span class="detent" style="--i:2"></span>
+          <span class="detent" style="--i:3"></span>
+          <span class="detent" style="--i:4"></span>
+          <span class="detent" style="--i:5"></span>
+          <span class="detent" style="--i:6"></span>
+          <span class="detent" style="--i:7"></span>
+        </div>
+        <div class="dial-cap">●</div>
+      </div>
+    </div>
+    <h1 id="heading">Welcome back.</h1>
+    <p class="sub" id="sub">Enter your credentials to unlock your space.</p>
+    <form id="form" novalidate>
+      <div class="signup-only" id="nameWrap" hidden>
+        <label for="name">Full name</label>
+        <div class="well"><input id="name" type="text" placeholder="Clara Vance" disabled /></div>
+      </div>
+      <label for="email">Email address</label>
+      <div class="well"><input id="email" type="email" placeholder="clara@porcelain.co" aria-describedby="msg" required /></div>
+      <label for="pw">Password</label>
+      <div class="well"><input id="pw" type="password" placeholder="At least 6 characters" aria-describedby="msg" required /></div>
+      <div class="signup-only" id="confirmWrap" hidden>
+        <label for="confirm">Confirm password</label>
+        <div class="well"><input id="confirm" type="password" placeholder="Re-enter password" disabled /></div>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <button type="submit" class="submit-btn" id="submitBtn">Sign In</button>
+    </form>
+  </section>
+  <script>
+    (() => {
+      const slab = document.getElementById("slab");
+      const groove = document.getElementById("groove");
+      const form = document.getElementById("form");
+      const nameWrap = document.getElementById("nameWrap");
+      const confirmWrap = document.getElementById("confirmWrap");
+      const nameEl = document.getElementById("name");
+      const emailEl = document.getElementById("email");
+      const pwEl = document.getElementById("pw");
+      const confirmEl = document.getElementById("confirm");
+      const msgEl = document.getElementById("msg");
+      const detentsEl = document.getElementById("detents");
+      const dots = Array.from(document.querySelectorAll(".detent"));
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let mode = "signin";
+
+      function updateDial() {
+        const emOk = emailRe.test(emailEl.value.trim());
+        const pwOk = pwEl.value.length >= 6;
+        const nameOk = nameEl.value.trim().length >= 2;
+        const cfOk = confirmEl.value === pwEl.value && pwOk;
+        const on = mode === "signin"
+          ? (emOk ? 4 : 0) + (pwOk ? 4 : 0)
+          : (nameOk ? 2 : 0) + (emOk ? 2 : 0) + (pwOk ? 2 : 0) + (cfOk ? 2 : 0);
+        dots.forEach((d, i) => d.classList.toggle("is-on", i < on));
+        detentsEl.style.transform = `rotate(${on * 11}deg)`;
+      }
+
+      document.querySelectorAll("[data-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mode = btn.dataset.mode;
+          groove.dataset.mode = mode;
+          document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          const isUp = mode === "signup";
+          nameWrap.hidden = !isUp;
+          confirmWrap.hidden = !isUp;
+          nameEl.disabled = !isUp;
+          confirmEl.disabled = !isUp;
+          document.getElementById("heading").textContent = isUp ? "Create your key." : "Welcome back.";
+          document.getElementById("sub").textContent = isUp ? "Carve a private account in seconds." : "Enter your credentials to unlock your space.";
+          document.getElementById("submitBtn").textContent = isUp ? "Create Account" : "Sign In";
+          msgEl.textContent = "";
+          updateDial();
+        });
+      });
+
+      document.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = slab.getBoundingClientRect();
+        const lx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+        const ly = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+        document.documentElement.style.setProperty("--gx", (50 + lx * 34).toFixed(1) + "%");
+        document.documentElement.style.setProperty("--gy", (50 + ly * 34).toFixed(1) + "%");
+        slab.style.setProperty("--sx", (-lx * 14).toFixed(1) + "px");
+        slab.style.setProperty("--sy", (-ly * 16).toFixed(1) + "px");
+        slab.style.setProperty("--hx", (lx * 11).toFixed(1) + "px");
+        slab.style.setProperty("--hy", (ly * 12).toFixed(1) + "px");
+      });
+
+      [nameEl, emailEl, pwEl, confirmEl].forEach((el) => el.addEventListener("input", updateDial));
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        msgEl.classList.remove("is-err");
+        if (mode === "signup" && nameEl.value.trim().length < 2) {
+          msgEl.textContent = "Please enter your full name.";
+          msgEl.classList.add("is-err");
+          return;
+        }
+        if (!emailRe.test(emailEl.value.trim())) {
+          msgEl.textContent = "Please enter a valid email address.";
+          msgEl.classList.add("is-err");
+          return;
+        }
+        if (pwEl.value.length < 6) {
+          msgEl.textContent = "Password must be at least 6 characters.";
+          msgEl.classList.add("is-err");
+          return;
+        }
+        if (mode === "signup" && confirmEl.value !== pwEl.value) {
+          msgEl.textContent = "Passwords do not match.";
+          msgEl.classList.add("is-err");
+          return;
+        }
+        msgEl.textContent = `Demo preview: ${mode === "signup" ? "account validated" : "unlocked"} (no backend connected).`;
+      });
+
+      updateDial();
+    })();
+  </script>
+</body>
+</html>

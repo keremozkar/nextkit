@@ -5778,327 +5778,6 @@
       }
     },
     {
-      "id": "premium-login-01-split-flip-glass",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · Split Flip Glass",
-      "blurb": "Joe Login 3’ün modern cam/gradient versiyonu — kayan hero + form flip. React/Next’e kolay uyarlanır.",
-      "preview": "/premium-logins/01-split-flip-glass/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/01-split-flip-glass/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "split",
-        "flip",
-        "glass",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/01-split-flip-glass/index.html",
-        "css": null,
-        "js": "/premium-logins/01-split-flip-glass/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/01-split-flip-glass/react-adapt.tsx"
-        ]
-      }
-    },
-    {
-      "id": "premium-login-02-dual-slide-panels",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · Dual Slide Panels",
-      "blurb": "Joe Login 4 ruhu: iki form paneli + kayan arka plan katmanları. Sign in / Sign up geçişi.",
-      "preview": "/premium-logins/02-dual-slide-panels/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/02-dual-slide-panels/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "slide",
-        "register",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/02-dual-slide-panels/index.html",
-        "css": null,
-        "js": "/premium-logins/02-dual-slide-panels/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/02-dual-slide-panels/react-adapt.tsx"
-        ]
-      }
-    },
-    {
-      "id": "premium-login-03-shadcn-centered",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · Centered Card",
-      "blurb": "shadcn login-01 tarzı ortalanmış kart — email/şifre + sosyal. Next App Router’a birebir uyar.",
-      "preview": "/premium-logins/03-shadcn-centered/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/03-shadcn-centered/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "shadcn",
-        "card",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/03-shadcn-centered/index.html",
-        "css": null,
-        "js": "/premium-logins/03-shadcn-centered/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/03-shadcn-centered/react-adapt.tsx"
-        ]
-      }
-    },
-    {
-      "id": "premium-login-04-cover-split",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · Cover Split",
-      "blurb": "shadcn login-02: sol marka paneli + sağ form. B2B SaaS’ın klasik premium auth düzeni.",
-      "preview": "/premium-logins/04-cover-split/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/04-cover-split/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "split",
-        "saas",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/04-cover-split/index.html",
-        "css": null,
-        "js": "/premium-logins/04-cover-split/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/04-cover-split/react-adapt.tsx"
-        ]
-      }
-    },
-    {
-      "id": "premium-login-05-social-first",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · Social First",
-      "blurb": "OAuth öncelikli — Google/GitHub/Apple + “email ile devam”. Minimal, yüksek dönüşüm.",
-      "preview": "/premium-logins/05-social-first/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/05-social-first/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "oauth",
-        "social",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/05-social-first/index.html",
-        "css": null,
-        "js": "/premium-logins/05-social-first/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/05-social-first/react-adapt.tsx"
-        ]
-      }
-    },
-    {
-      "id": "premium-login-06-magic-link",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · Magic Link",
-      "blurb": "Şifresiz magic link / OTP akışı. Better Auth / Auth.js ile Next’te yaygın pattern.",
-      "preview": "/premium-logins/06-magic-link/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/06-magic-link/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "magic-link",
-        "otp",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/06-magic-link/index.html",
-        "css": null,
-        "js": "/premium-logins/06-magic-link/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/06-magic-link/react-adapt.tsx"
-        ]
-      }
-    },
-    {
-      "id": "premium-login-07-otp-verify",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · OTP Verify",
-      "blurb": "6 haneli OTP doğrulama ekranı — premium spacing, otomatik odak geçişi.",
-      "preview": "/premium-logins/07-otp-verify/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/07-otp-verify/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "otp",
-        "verify",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/07-otp-verify/index.html",
-        "css": null,
-        "js": "/premium-logins/07-otp-verify/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/07-otp-verify/react-adapt.tsx"
-        ]
-      }
-    },
-    {
-      "id": "premium-login-08-brand-bleed",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · Brand Bleed",
-      "blurb": "Tam yükseklik marka görseli + yüzen form kartı. Landing ↔ auth geçişi için.",
-      "preview": "/premium-logins/08-brand-bleed/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/08-brand-bleed/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "brand",
-        "hero",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/08-brand-bleed/index.html",
-        "css": null,
-        "js": "/premium-logins/08-brand-bleed/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/08-brand-bleed/react-adapt.tsx"
-        ]
-      }
-    },
-    {
-      "id": "premium-login-09-floating-labels",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · Floating Labels",
-      "blurb": "Floating label input’lar, soft motion, dark luxury yüzey. React controlled input’lara map edilir.",
-      "preview": "/premium-logins/09-floating-labels/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/09-floating-labels/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "form",
-        "a11y",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/09-floating-labels/index.html",
-        "css": null,
-        "js": "/premium-logins/09-floating-labels/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/09-floating-labels/react-adapt.tsx"
-        ]
-      }
-    },
-    {
-      "id": "premium-login-10-mobile-stack",
-      "kind": "local",
-      "group": "premium-logins",
-      "groupLabel": "Premium · Logins (React/Next)",
-      "groupOrder": 1.5,
-      "stack": "react/next",
-      "category": "Logins",
-      "title": "Premium Login · Mobile Stack",
-      "blurb": "Mobil-first dikey auth: büyük dokunma alanları, sticky CTA, safe-area. RN Web / Next mobile için.",
-      "preview": "/premium-logins/10-mobile-stack/index.html",
-      "previewMode": "iframe",
-      "liveUrl": "/premium-logins/10-mobile-stack/index.html",
-      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
-      "stars": null,
-      "tags": [
-        "login",
-        "mobile",
-        "responsive",
-        "react",
-        "next"
-      ],
-      "files": {
-        "html": "/premium-logins/10-mobile-stack/index.html",
-        "css": null,
-        "js": "/premium-logins/10-mobile-stack/react-adapt.tsx",
-        "allCss": [],
-        "allJs": [
-          "/premium-logins/10-mobile-stack/react-adapt.tsx"
-        ]
-      }
-    },
-    {
       "id": "similar-01-magic-shimmer-cta",
       "kind": "local",
       "group": "similar",
@@ -6541,6 +6220,361 @@
         "allCss": [],
         "allJs": []
       }
+    },
+    {
+      "id": "premium-login-01-split-flip-glass",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Split Flip Glass",
+      "blurb": "Joe Login 3’ün modern cam/gradient versiyonu — kayan hero + form flip. React/Next’e kolay uyarlanır.",
+      "preview": "/premium-logins/01-split-flip-glass/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/01-split-flip-glass/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "split",
+        "flip",
+        "glass",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/01-split-flip-glass/index.html",
+        "css": null,
+        "js": "/premium-logins/01-split-flip-glass/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/01-split-flip-glass/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-02-dual-slide-panels",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Dual Slide Panels",
+      "blurb": "Joe Login 4 ruhu: iki form paneli + kayan arka plan katmanları. Sign in / Sign up geçişi.",
+      "preview": "/premium-logins/02-dual-slide-panels/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/02-dual-slide-panels/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "slide",
+        "register",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/02-dual-slide-panels/index.html",
+        "css": null,
+        "js": "/premium-logins/02-dual-slide-panels/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/02-dual-slide-panels/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-03-shadcn-centered",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Centered Card",
+      "blurb": "shadcn login-01 tarzı ortalanmış kart — email/şifre + sosyal. Next App Router’a birebir uyar.",
+      "preview": "/premium-logins/03-shadcn-centered/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/03-shadcn-centered/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "shadcn",
+        "card",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/03-shadcn-centered/index.html",
+        "css": null,
+        "js": "/premium-logins/03-shadcn-centered/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/03-shadcn-centered/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-04-cover-split",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Cover Split",
+      "blurb": "shadcn login-02: sol marka paneli + sağ form. B2B SaaS’ın klasik premium auth düzeni.",
+      "preview": "/premium-logins/04-cover-split/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/04-cover-split/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "split",
+        "saas",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/04-cover-split/index.html",
+        "css": null,
+        "js": "/premium-logins/04-cover-split/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/04-cover-split/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-05-social-first",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Social First",
+      "blurb": "OAuth öncelikli — Google/GitHub/Apple + “email ile devam”. Minimal, yüksek dönüşüm.",
+      "preview": "/premium-logins/05-social-first/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/05-social-first/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "oauth",
+        "social",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/05-social-first/index.html",
+        "css": null,
+        "js": "/premium-logins/05-social-first/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/05-social-first/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-06-magic-link",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Magic Link",
+      "blurb": "Şifresiz magic link / OTP akışı. Better Auth / Auth.js ile Next’te yaygın pattern.",
+      "preview": "/premium-logins/06-magic-link/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/06-magic-link/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "magic-link",
+        "otp",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/06-magic-link/index.html",
+        "css": null,
+        "js": "/premium-logins/06-magic-link/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/06-magic-link/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-07-otp-verify",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · OTP Verify",
+      "blurb": "6 haneli OTP doğrulama ekranı — premium spacing, otomatik odak geçişi.",
+      "preview": "/premium-logins/07-otp-verify/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/07-otp-verify/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "otp",
+        "verify",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/07-otp-verify/index.html",
+        "css": null,
+        "js": "/premium-logins/07-otp-verify/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/07-otp-verify/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-08-brand-bleed",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Brand Bleed",
+      "blurb": "Tam yükseklik marka görseli + yüzen form kartı. Landing ↔ auth geçişi için.",
+      "preview": "/premium-logins/08-brand-bleed/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/08-brand-bleed/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "brand",
+        "hero",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/08-brand-bleed/index.html",
+        "css": null,
+        "js": "/premium-logins/08-brand-bleed/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/08-brand-bleed/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-09-floating-labels",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Floating Labels",
+      "blurb": "Floating label input’lar, soft motion, dark luxury yüzey. React controlled input’lara map edilir.",
+      "preview": "/premium-logins/09-floating-labels/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/09-floating-labels/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "form",
+        "a11y",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/09-floating-labels/index.html",
+        "css": null,
+        "js": "/premium-logins/09-floating-labels/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/09-floating-labels/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-10-mobile-stack",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Mobile Stack",
+      "blurb": "Mobil-first dikey auth: büyük dokunma alanları, sticky CTA, safe-area. RN Web / Next mobile için.",
+      "preview": "/premium-logins/10-mobile-stack/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/10-mobile-stack/index.html",
+      "source": "https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns",
+      "stars": null,
+      "tags": [
+        "login",
+        "mobile",
+        "responsive",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/10-mobile-stack/index.html",
+        "css": null,
+        "js": "/premium-logins/10-mobile-stack/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/10-mobile-stack/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-11-sculpted-porcelain",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Premium Login · Sculpted Porcelain",
+      "blurb": "Code & Craft neumorphic auth — warm porcelain slab, recessed wells, pointer lighting, 8-detent mechanical dial. Sign In / Sign Up.",
+      "preview": "/premium-logins/11-sculpted-porcelain/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/11-sculpted-porcelain/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-7",
+      "stars": 3,
+      "tags": [
+        "login",
+        "neumorphic",
+        "porcelain",
+        "dial",
+        "code-and-craft",
+        "react",
+        "next"
+      ],
+      "files": {
+        "html": "/premium-logins/11-sculpted-porcelain/index.html",
+        "css": null,
+        "js": "/premium-logins/11-sculpted-porcelain/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/11-sculpted-porcelain/react-adapt.tsx"
+        ]
+      }
     }
   ],
   "meta": {
@@ -6553,7 +6587,7 @@
       "Components",
       "Backgrounds"
     ],
-    "premiumLogins": 10,
+    "premiumLogins": 11,
     "premiumLoginsPath": "/premium-logins/",
     "reactBitsSource": "/react-bits-src/",
     "similarCount": 12,

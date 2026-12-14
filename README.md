@@ -5,7 +5,7 @@ Instagram [@frontendjoe](https://www.instagram.com/frontendjoe) + yüksek yıld�
 - **React Bits** — 171 bileşen, 4 grup (Text Animations · Animations · Components · Backgrounds)
   - React gallery: `/kits/`
   - Next gallery: `/kits-next/`
-- **Premium Logins** — Joe Login 3/4 ruhunda 10 React/Next-uyumlu auth referansı (`/premium-logins/`)
+- **Premium Logins** — Joe Login 3/4 + Code & Craft (Sculpted Porcelain) dahil 11 React/Next-uyumlu auth referansı (`/premium-logins/`)
 - ★ **Favoriler** (localStorage)
 - Canlı önizleme + **Copy kod** / **Copy uyarla prompt**
 - Arama: **tüm katalogda** (ör. `login`)

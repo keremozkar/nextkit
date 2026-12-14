@@ -71,6 +71,16 @@ const demos = [
     blurb: 'Mobil-first dikey auth: büyük dokunma alanları, sticky CTA, safe-area. RN Web / Next mobile için.',
     tags: ['login', 'mobile', 'responsive', 'react', 'next'],
   },
+  {
+    slug: '11-sculpted-porcelain',
+    title: 'Premium Login · Sculpted Porcelain',
+    blurb:
+      'Code & Craft neumorphic auth — warm porcelain slab, recessed wells, pointer lighting, 8-detent mechanical dial. Sign In / Sign Up.',
+    tags: ['login', 'neumorphic', 'porcelain', 'dial', 'code-and-craft', 'react', 'next'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-7',
+    stars: 3,
+    handcrafted: true,
+  },
 ]
 
 function shell(title, bodyCss, bodyHtml, extraJs = '') {
@@ -675,10 +685,19 @@ const items = []
 for (const d of demos) {
   const dir = path.join(outDir, d.slug)
   fs.mkdirSync(dir, { recursive: true })
-  const html = builders[d.slug]()
-  fs.writeFileSync(path.join(dir, 'index.html'), html)
-  // React uyarlama notu — Copy panel için
-  const reactHint = `// ${d.title}
+  const htmlPath = path.join(dir, 'index.html')
+  const reactPath = path.join(dir, 'react-adapt.tsx')
+
+  if (d.handcrafted) {
+    // Harici kaynak (ör. Code & Craft) — mevcut HTML/TSX'i koru
+    if (!fs.existsSync(htmlPath)) {
+      throw new Error(`Missing handcrafted HTML for ${d.slug}: ${htmlPath}`)
+    }
+  } else {
+    const html = builders[d.slug]()
+    fs.writeFileSync(htmlPath, html)
+    // React uyarlama notu — Copy panel için
+    const reactHint = `// ${d.title}
 // React/Next uyarlama iskeleti (örnek):
 export function LoginScreen() {
   // Joe Login 3/4 motion: panel translate + opacity toggle
@@ -686,7 +705,9 @@ export function LoginScreen() {
   return null
 }
 `
-  fs.writeFileSync(path.join(dir, 'react-adapt.tsx'), reactHint)
+    fs.writeFileSync(reactPath, reactHint)
+  }
+
   items.push({
     id: `premium-login-${d.slug}`,
     kind: 'local',
@@ -700,8 +721,8 @@ export function LoginScreen() {
     preview: `/premium-logins/${d.slug}/index.html`,
     previewMode: 'iframe',
     liveUrl: `/premium-logins/${d.slug}/index.html`,
-    source: 'https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns',
-    stars: null,
+    source: d.source || 'https://ui.shadcn.com/blocks/authentication + Joe Login 3/4 patterns',
+    stars: d.stars ?? null,
     tags: d.tags,
     files: {
       html: `/premium-logins/${d.slug}/index.html`,
