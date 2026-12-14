@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shattered Neoglass — Minimal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #090b0f;
+      --card: #0e1218;
+      --input: rgba(9, 11, 15, 0.72);
+      --ink: #f3f6fa;
+      --muted: #8b98a8;
+      --accent: #a9d8f5;
+      --error: #f08080;
+      --line: rgba(217, 224, 232, 0.14);
+      --sheen: rgba(169, 216, 245, 0.12);
+      --lx: 34%;
+      --ly: 28%;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #eef1f5;
+      --card: #ffffff;
+      --input: rgba(235, 240, 246, 0.8);
+      --ink: #121720;
+      --muted: #535f6e;
+      --accent: #2b6e94;
+      --error: #b83232;
+      --line: rgba(18, 23, 32, 0.12);
+      --sheen: rgba(43, 110, 148, 0.14);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 24% 24%, var(--sheen), transparent 56%), var(--bg);
+      color: var(--ink);
+      font: 400 14px/1.45 "Inter", system-ui, sans-serif;
+    }
+    button,
+    input {
+      font: inherit;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 20px 8px;
+    }
+    .theme-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .stage {
+      display: grid;
+      grid-template-columns: 1fr minmax(330px, 420px);
+      align-items: center;
+      gap: 28px;
+      max-width: 1020px;
+      min-height: calc(100dvh - 64px);
+      margin: 0 auto;
+      padding: 12px 20px 28px;
+    }
+    .sculpture-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .sculpture {
+      width: 100%;
+      max-width: 360px;
+      overflow: visible;
+    }
+    .facet {
+      fill: rgba(17, 21, 27, 0.72);
+      stroke: var(--line);
+      stroke-width: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-theme="light"] .facet {
+      fill: rgba(255, 255, 255, 0.78);
+    }
+    .facet-ice {
+      fill: var(--sheen);
+      stroke: var(--accent);
+      stroke-opacity: 0.45;
+    }
+    [data-mode="signup"] .f1 { transform: translate(-2px, -7px) rotate(-1deg); }
+    [data-mode="signup"] .f2 { transform: translate(7px, -5px) rotate(1.4deg); }
+    [data-mode="signup"] .f3 { transform: translate(-8px, 2px) rotate(-1.2deg); }
+    [data-mode="signup"] .f5 { transform: translate(6px, 6px) rotate(1.1deg); }
+    .caption h1 {
+      margin: 0;
+      font: 400 clamp(26px, 3vw, 36px)/1.08 "Cormorant Garamond", Georgia, serif;
+    }
+    .card {
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: radial-gradient(320px circle at var(--lx) var(--ly), var(--sheen), transparent 65%), var(--card);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--input);
+    }
+    .tab {
+      border: 0;
+      border-radius: 7px;
+      padding: 8px;
+      background: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] {
+      background: var(--card);
+      color: var(--ink);
+    }
+    h2 {
+      margin: 0 0 6px;
+      font: 400 28px/1.1 "Cormorant Garamond", Georgia, serif;
+    }
+    .sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .err {
+      color: var(--error);
+      font-size: 11px;
+    }
+    .pw-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .field input {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--input);
+      color: var(--ink);
+      outline: none;
+    }
+    .pw-box input {
+      padding-right: 44px;
+    }
+    .field input:focus {
+      border-color: var(--accent);
+    }
+    .field.bad input {
+      border-color: var(--error);
+    }
+    .eye {
+      position: absolute;
+      right: 2px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .cta {
+      width: 100%;
+      height: 44px;
+      margin-top: 6px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cta:hover {
+      background: var(--accent);
+    }
+    .status {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--accent);
+    }
+    @media (max-width: 860px) {
+      .stage {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+      }
+      .sculpture-wrap {
+        position: fixed;
+        inset: 0;
+        justify-content: center;
+        z-index: -1;
+        opacity: 0.42;
+        pointer-events: none;
+      }
+      .caption {
+        display: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .facet {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="theme-btn" id="themeBtn">Obsidian</button>
+  </header>
+  <main class="stage" id="stage" data-mode="signin">
+    <section class="sculpture-wrap" aria-hidden="true">
+      <svg class="sculpture" viewBox="0 0 360 360">
+        <polygon class="facet f1" points="124,34 216,26 196,104 94,110" />
+        <polygon class="facet facet-ice f2" points="216,26 304,78 262,148 196,104" />
+        <polygon class="facet f3" points="48,96 124,34 94,110 56,178" />
+        <polygon class="facet facet-ice f4" points="94,110 196,104 218,194 134,210" />
+        <polygon class="facet f5" points="196,104 262,148 318,214 218,194" />
+      </svg>
+      <div class="caption">
+        <h1>Precision cut.<br /><em>Suspended</em> in glass.</h1>
+      </div>
+    </section>
+    <section class="card" id="authCard" aria-label="Authentication">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" id="tabIn" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="tab" id="tabUp" role="tab" aria-selected="false">Create Account</button>
+      </div>
+      <h2 id="title">Welcome back</h2>
+      <p class="sub" id="sub">Enter your credentials to access your studio workspace.</p>
+      <form id="authForm" novalidate>
+        <div class="field" id="nameField" hidden>
+          <label for="nameIn">Full name <span class="err" id="nameErr"></span></label>
+          <input id="nameIn" type="text" autocomplete="name" placeholder="Elena Vance" />
+        </div>
+        <div class="field" id="emailField">
+          <label for="emailIn">Email <span class="err" id="emailErr"></span></label>
+          <input id="emailIn" type="email" autocomplete="email" placeholder="architect@codecraft.studio" required />
+        </div>
+        <div class="field" id="passField">
+          <label for="passIn">Password <span class="err" id="passErr"></span></label>
+          <div class="pw-box">
+            <input id="passIn" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="eye" id="eyeBtn" aria-label="Show password" aria-pressed="false">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="cta" id="submitBtn">Sign In</button>
+        <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const stage = $('stage');
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let mode = 'signin';
+      const setErr = (f, e, t) => {
+        $(f).classList.toggle('bad', Boolean(t));
+        $(e).textContent = t;
+      };
+      const setMode = (next) => {
+        mode = next;
+        stage.dataset.mode = next;
+        const isIn = next === 'signin';
+        $('tabIn').setAttribute('aria-selected', String(isIn));
+        $('tabUp').setAttribute('aria-selected', String(!isIn));
+        $('nameField').hidden = isIn;
+        $('status').hidden = true;
+        $('title').textContent = isIn ? 'Welcome back' : 'Create account';
+        $('sub').textContent = isIn ? 'Enter your credentials to access your studio workspace.' : 'Establish your workspace with precision authentication.';
+        $('submitBtn').textContent = isIn ? 'Sign In' : 'Create Account';
+        $('passIn').autocomplete = isIn ? 'current-password' : 'new-password';
+        $('passIn').type = 'password';
+        $('eyeBtn').setAttribute('aria-pressed', 'false');
+        setErr('nameField', 'nameErr', '');
+        setErr('emailField', 'emailErr', '');
+        setErr('passField', 'passErr', '');
+      };
+      $('tabIn').addEventListener('click', () => setMode('signin'));
+      $('tabUp').addEventListener('click', () => setMode('signup'));
+      $('themeBtn').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        $('themeBtn').textContent = next === 'dark' ? 'Obsidian' : 'Frosted Pearl';
+      });
+      $('eyeBtn').addEventListener('click', () => {
+        const show = $('passIn').type === 'password';
+        $('passIn').type = show ? 'text' : 'password';
+        $('eyeBtn').setAttribute('aria-pressed', String(show));
+      });
+      stage.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const r = stage.getBoundingClientRect();
+        stage.style.setProperty('--lx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+        stage.style.setProperty('--ly', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+      });
+      [['nameIn', 'nameField', 'nameErr'], ['emailIn', 'emailField', 'emailErr'], ['passIn', 'passField', 'passErr']]
+        .forEach(([i, f, e]) => $(i).addEventListener('input', () => setErr(f, e, '')));
+      $('authForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const isIn = mode === 'signin';
+        const name = $('nameIn').value.trim();
+        const email = $('emailIn').value.trim();
+        const password = $('passIn').value;
+        const okName = isIn || name.length >= 1;
+        const okEmail = EMAIL_RE.test(email);
+        const okPass = isIn ? Boolean(password) : password.length >= 8;
+        setErr('nameField', 'nameErr', okName ? '' : 'Enter your name');
+        setErr('emailField', 'emailErr', okEmail ? '' : 'Enter a valid email');
+        setErr('passField', 'passErr', okPass ? '' : (isIn ? 'Password required' : 'Min 8 characters'));
+        if (!okName || !okEmail || !okPass) return;
+        const detail = isIn ? { email, password } : { name, email, password };
+        if (!stage.dispatchEvent(new CustomEvent(`neoglass:${mode}`, { detail, bubbles: true, cancelable: true }))) return;
+        $('status').textContent = isIn ? `Validated sign-in for ${email}.` : `Validated account for ${email}.`;
+        $('status').hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

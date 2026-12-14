@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curved Notch & Draggable Floating Bubble Navigation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f2ee;
+      --text: #292524;
+      --accent: #cb1d66;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: 440px;
+      padding: 40px 16px;
+      position: relative;
+    }
+
+    .navbar {
+      background: #ffffff;
+      border-radius: 36px;
+      width: 100%;
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 6px;
+      position: relative;
+      box-shadow: 0 16px 36px rgba(41, 37, 36, 0.12);
+    }
+
+    /* Slider, Notch & Floating Bubble */
+    .nav-slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 20%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      z-index: 10;
+      pointer-events: none;
+      transition: left 0.48s cubic-bezier(0.22, 1.5, 0.4, 1);
+    }
+
+    .notch {
+      width: 92px;
+      height: 34px;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%);
+      pointer-events: none;
+    }
+
+    .notch-fill { fill: var(--bg); }
+
+    .bubble {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f73874 0%, #cb1d66 50%, #8c104e 100%);
+      box-shadow: 0 10px 22px rgba(203, 29, 102, 0.45), 0 3px 8px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,255,0.4);
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translate(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      pointer-events: auto;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+
+    .bubble:active, .bubble.dragging {
+      cursor: grabbing;
+      transform: translate(-50%) scale(1.06);
+      box-shadow: 0 16px 28px rgba(203, 29, 102, 0.55), 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .bubble-icon { display: flex; color: #ffffff; pointer-events: none; }
+    .bubble-icon svg { width: 24px; height: 24px; stroke-width: 2.4; }
+    .bubble-icon.switching { animation: icon-pop 0.38s ease; }
+
+    @keyframes icon-pop {
+      0% { transform: scale(0.45) translateY(6px); opacity: 0; }
+      70% { transform: scale(1.16); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    /* Tabs & Tooltips */
+    .tabs-row { z-index: 5; display: flex; width: 100%; height: 54px; }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tab-btn svg {
+      width: 24px;
+      height: 24px;
+      color: var(--text);
+      transition: opacity 0.2s, transform 0.25s, color 0.2s;
+    }
+
+    .tab-btn:hover svg { color: var(--accent); transform: scale(1.12); }
+    .tab-btn:active svg { transform: scale(0.85); }
+    .tab-btn.active svg { opacity: 0; pointer-events: none; transform: scale(0.5); }
+
+    .tab-btn::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      top: -34px;
+      background: rgba(41, 37, 36, 0.92);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover::after { opacity: 1; transform: translateY(0); }
+
+    .home-indicator {
+      background: #d6d3d1;
+      border-radius: 10px;
+      width: 110px;
+      height: 4.5px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-container">
+    <nav class="navbar" aria-label="Curved notch navigation">
+      <!-- Sliding Notch & Floating Bubble -->
+      <div class="nav-slider">
+        <svg class="notch" viewBox="0 0 92 34" preserveAspectRatio="none">
+          <path class="notch-fill" d="M 0 0 C 22 0, 24 34, 46 34 C 68 34, 70 0, 92 0 Z"/>
+          <path d="M 0 0 C 22 0, 24 34, 46 34 C 68 34, 70 0, 92 0" fill="none" stroke="rgba(0,0,0,0.06)" stroke-width="1.2"/>
+        </svg>
+        <div class="bubble">
+          <span class="bubble-icon"></span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="tabs-row">
+        <button class="tab-btn active" data-tooltip="Home" aria-label="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
+          </svg>
+        </button>
+
+        <button class="tab-btn" data-tooltip="Favorites" aria-label="Favorites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+        </button>
+
+        <button class="tab-btn" data-tooltip="Create" aria-label="Add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+
+        <button class="tab-btn" data-tooltip="Alerts" aria-label="Alerts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18c0-2-3-2-3-9M10 21h4"/>
+          </svg>
+        </button>
+
+        <button class="tab-btn" data-tooltip="Profile" aria-label="Profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- iOS Home Indicator -->
+      <div class="home-indicator"></div>
+    </nav>
+  </div>
+
+  <script>
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+    const slider = $('.nav-slider'), bubble = $('.bubble'), icon = $('.bubble-icon'), btns = $$('.tab-btn'), bar = $('.navbar');
+
+    function setTab(i) {
+      btns.forEach((b, j) => b.classList.toggle('active', i === j));
+      slider.style.transition = 'left .48s cubic-bezier(.22, 1.5, .4, 1)';
+      slider.style.left = `${i * 20}%`;
+      icon.innerHTML = btns[i].querySelector('svg').outerHTML;
+      icon.classList.remove('switching');
+      void icon.offsetWidth;
+      icon.classList.add('switching');
+    }
+
+    btns.forEach((b, i) => b.onclick = () => setTab(i));
+
+    let dragging = false, startX, initialLeft;
+    bubble.onpointerdown = e => {
+      dragging = true;
+      bubble.setPointerCapture(e.pointerId);
+      slider.style.transition = 'none';
+      bubble.classList.add('dragging');
+      startX = e.clientX;
+      initialLeft = slider.offsetLeft;
+    };
+
+    window.onpointermove = e => {
+      if (!dragging) return;
+      const w = bar.offsetWidth / 5;
+      const x = Math.max(0, Math.min(bar.offsetWidth - w, initialLeft + e.clientX - startX));
+      slider.style.left = `${x}px`;
+      const hover = Math.max(0, Math.min(4, Math.round(x / w)));
+      btns.forEach((b, j) => b.classList.toggle('active', hover === j));
+      icon.innerHTML = btns[hover].querySelector('svg').outerHTML;
+    };
+
+    const drop = () => {
+      if (!dragging) return;
+      dragging = false;
+      bubble.classList.remove('dragging');
+      setTab(Math.max(0, Math.min(4, Math.round(slider.offsetLeft / (bar.offsetWidth / 5)))));
+    };
+    window.onpointerup = window.onpointercancel = drop;
+
+    setTab(0);
+  </script>
+
+</body>
+</html>

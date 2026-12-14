@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>macOS 3D Magnetic Glass Dock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f2ee;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg) radial-gradient(rgba(41, 37, 36, 0.08) 1.2px, transparent 1.2px) 0 0 / 24px 24px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 3D Perspective Stage */
+    .dock-container {
+      perspective: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* VisionOS Frosted Glass Dock */
+    .dock {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 28px;
+      box-shadow: 
+        0 24px 48px -12px rgba(41, 37, 36, 0.14),
+        0 2px 4px rgba(41, 37, 36, 0.04),
+        inset 0 1px 2px rgba(255, 255, 255, 1);
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Specular Reflection Sheen */
+    .glass-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 65%);
+      transition: background 0.1s ease-out;
+    }
+
+    /* Dock Apps */
+    .dock-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      transform-origin: bottom center;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .icon-tile {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #292524;
+      box-shadow: 
+        0 6px 14px -2px rgba(41, 37, 36, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 1);
+      transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+    }
+
+    .dock-item:hover .icon-tile {
+      background: #ffffff;
+      box-shadow: 0 12px 24px -4px rgba(41, 37, 36, 0.14), 0 0 14px rgba(255, 255, 255, 0.7);
+      color: #000000;
+    }
+
+    .dock-item.active .icon-tile {
+      background: #ffffff;
+    }
+
+    /* Active Indicator Dot */
+    .active-dot {
+      position: absolute;
+      bottom: -6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #18181b;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.2s, transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .dock-item.active .active-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Floating Tooltip */
+    .tooltip {
+      position: absolute;
+      top: -38px;
+      background: rgba(24, 24, 27, 0.9);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .dock-item:hover .tooltip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dock-container">
+    <nav class="dock" id="dock" aria-label="macOS 3D Magnetic Glass Dock">
+      <div class="glass-sheen" id="sheen"></div>
+
+      <button class="dock-item active" aria-label="Finder">
+        <span class="tooltip">Finder</span>
+        <div class="icon-tile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span class="active-dot"></span>
+      </button>
+
+      <button class="dock-item" aria-label="Safari">
+        <span class="tooltip">Safari</span>
+        <div class="icon-tile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        </div>
+        <span class="active-dot"></span>
+      </button>
+
+      <button class="dock-item" aria-label="Messages">
+        <span class="tooltip">Messages</span>
+        <div class="icon-tile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <span class="active-dot"></span>
+      </button>
+
+      <button class="dock-item" aria-label="Music">
+        <span class="tooltip">Music</span>
+        <div class="icon-tile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <span class="active-dot"></span>
+      </button>
+
+      <button class="dock-item" aria-label="Photos">
+        <span class="tooltip">Photos</span>
+        <div class="icon-tile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        </div>
+        <span class="active-dot"></span>
+      </button>
+
+      <button class="dock-item" aria-label="Settings">
+        <span class="tooltip">Settings</span>
+        <div class="icon-tile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <span class="active-dot"></span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const dock = document.getElementById('dock');
+    const sheen = document.getElementById('sheen');
+    const items = document.querySelectorAll('.dock-item');
+
+    dock.addEventListener('mousemove', (e) => {
+      const r = dock.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+
+      // 3D Perspective Tilt & Cursor Sheen
+      dock.style.transform = `rotateX(${(y - r.height / 2) / 6}deg) rotateY(${-(x - r.width / 2) / 12}deg)`;
+      sheen.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.5) 0%, transparent 60%)`;
+
+      // Magnetic Proximity Scaling
+      items.forEach((item) => {
+        const b = item.getBoundingClientRect();
+        const d = Math.abs(e.clientX - (b.left + b.width / 2));
+        const scale = d < 110 ? 1 + 0.35 * Math.pow(1 - d / 110, 1.5) : 1;
+        item.style.transform = `scale(${scale}) translateY(-${(scale - 1) * 16}px)`;
+      });
+    });
+
+    dock.addEventListener('mouseleave', () => {
+      dock.style.transform = 'none';
+      sheen.style.background = 'radial-gradient(circle at 50% 0%, rgba(255,255,255,0.45) 0%, transparent 65%)';
+      items.forEach((item) => (item.style.transform = 'none'));
+    });
+
+    items.forEach((item) => {
+      item.addEventListener('click', () => {
+        items.forEach((i) => i.classList.remove('active'));
+        item.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

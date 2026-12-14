@@ -6575,6 +6575,491 @@
           "/premium-logins/11-sculpted-porcelain/react-adapt.tsx"
         ]
       }
+    },
+    {
+      "id": "premium-login-12-liquid-glass",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Craft Login · Liquid Glass",
+      "blurb": "Code & Craft — frosted liquid glass dual-panel auth, staggered entrance, Linear-style inputs.",
+      "preview": "/premium-logins/12-liquid-glass/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/12-liquid-glass/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-1",
+      "stars": 4,
+      "tags": [
+        "login",
+        "glass",
+        "slide",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/premium-logins/12-liquid-glass/index.html",
+        "css": null,
+        "js": "/premium-logins/12-liquid-glass/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/12-liquid-glass/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-13-coastal-teal",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Craft Login · Coastal Teal",
+      "blurb": "Code & Craft — dual-theme coastal teal ↔ sky blue split portal with organic cloud waves.",
+      "preview": "/premium-logins/13-coastal-teal/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/13-coastal-teal/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-2",
+      "stars": 4,
+      "tags": [
+        "login",
+        "teal",
+        "waves",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/premium-logins/13-coastal-teal/index.html",
+        "css": null,
+        "js": "/premium-logins/13-coastal-teal/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/13-coastal-teal/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-14-imperial-emerald",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Craft Login · Imperial Emerald",
+      "blurb": "Code & Craft — alabaster / imperial emerald / champagne gold curtain auth portal.",
+      "preview": "/premium-logins/14-imperial-emerald/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/14-imperial-emerald/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-3",
+      "stars": 5,
+      "tags": [
+        "login",
+        "emerald",
+        "gold",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/premium-logins/14-imperial-emerald/index.html",
+        "css": null,
+        "js": "/premium-logins/14-imperial-emerald/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/14-imperial-emerald/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-15-midnight-archive",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Craft Login · Midnight Archive",
+      "blurb": "Code & Craft — editorial wine/ivory archival auth with brass accents and literary serif.",
+      "preview": "/premium-logins/15-midnight-archive/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/15-midnight-archive/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-4",
+      "stars": 5,
+      "tags": [
+        "login",
+        "editorial",
+        "wine",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/premium-logins/15-midnight-archive/index.html",
+        "css": null,
+        "js": "/premium-logins/15-midnight-archive/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/15-midnight-archive/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-16-matte-plum",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Craft Login · Matte Plum",
+      "blurb": "Code & Craft — matte plum kinetic portal with GPU diagonal curtain sweep (580ms).",
+      "preview": "/premium-logins/16-matte-plum/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/16-matte-plum/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-5",
+      "stars": 6,
+      "tags": [
+        "login",
+        "plum",
+        "curtain",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/premium-logins/16-matte-plum/index.html",
+        "css": null,
+        "js": "/premium-logins/16-matte-plum/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/16-matte-plum/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-17-atelier-member",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Craft Login · Atelier Member",
+      "blurb": "Code & Craft — atelier member entry auth experience (Login-Page-6).",
+      "preview": "/premium-logins/17-atelier-member/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/17-atelier-member/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-6",
+      "stars": 5,
+      "tags": [
+        "login",
+        "atelier",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/premium-logins/17-atelier-member/index.html",
+        "css": null,
+        "js": "/premium-logins/17-atelier-member/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/17-atelier-member/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-18-afterglow",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Craft Login · The Afterglow",
+      "blurb": "Code & Craft — editorial plum/amber afterglow auth with ambient lighting.",
+      "preview": "/premium-logins/18-afterglow/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/18-afterglow/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-8",
+      "stars": 3,
+      "tags": [
+        "login",
+        "plum",
+        "amber",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/premium-logins/18-afterglow/index.html",
+        "css": null,
+        "js": "/premium-logins/18-afterglow/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/18-afterglow/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-19-monolith",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Craft Login · Monolith",
+      "blurb": "Code & Craft — architectural three-column monolith sign-in with overhanging hero panel.",
+      "preview": "/premium-logins/19-monolith/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/19-monolith/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-9",
+      "stars": 3,
+      "tags": [
+        "login",
+        "architecture",
+        "monolith",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/premium-logins/19-monolith/index.html",
+        "css": null,
+        "js": "/premium-logins/19-monolith/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/19-monolith/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "premium-login-20-shattered-neoglass",
+      "kind": "local",
+      "group": "premium-logins",
+      "groupLabel": "Premium · Logins (React/Next)",
+      "groupOrder": 1.5,
+      "stack": "react/next",
+      "category": "Logins",
+      "title": "Craft Login · Shattered Neoglass",
+      "blurb": "Code & Craft — fractured-glass sculpture auth with pointer lighting and dual themes.",
+      "preview": "/premium-logins/20-shattered-neoglass/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/premium-logins/20-shattered-neoglass/index.html",
+      "source": "https://github.com/code-and-craft-dev/Login-Page-10",
+      "stars": 1,
+      "tags": [
+        "login",
+        "glass",
+        "neoglass",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/premium-logins/20-shattered-neoglass/index.html",
+        "css": null,
+        "js": "/premium-logins/20-shattered-neoglass/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/premium-logins/20-shattered-neoglass/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "craft-nav-02-spotlight",
+      "kind": "local",
+      "group": "craft-navs",
+      "groupLabel": "Code & Craft · Navbars",
+      "groupOrder": 1.6,
+      "stack": "html/css/js",
+      "category": "navbars",
+      "title": "Craft Nav · Spotlight Navigation Bar",
+      "blurb": "Code & Craft — A minimal, physics-driven floating navbar featuring a smooth conical spotlight glow, spring physics, and frosted glassmorphism.",
+      "preview": "/craft-navs/02-spotlight/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/craft-navs/02-spotlight/index.html",
+      "source": "https://github.com/code-and-craft-dev/Navigation-Bar-2",
+      "stars": 4,
+      "tags": [
+        "navbar",
+        "spotlight",
+        "glass",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/craft-navs/02-spotlight/index.html",
+        "css": null,
+        "js": "/craft-navs/02-spotlight/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/craft-navs/02-spotlight/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "craft-nav-03-nav",
+      "kind": "local",
+      "group": "craft-navs",
+      "groupLabel": "Code & Craft · Navbars",
+      "groupOrder": 1.6,
+      "stack": "html/css/js",
+      "category": "navbars",
+      "title": "Craft Nav · Curved Notch & Draggable Floating Bubble Navigation 🫧",
+      "blurb": "Code & Craft — A mobile bottom navigation bar featuring a carved SVG curved notch and an interactive floating bubble with real-time drag-and-snap physics, consistent circular ",
+      "preview": "/craft-navs/03-nav/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/craft-navs/03-nav/index.html",
+      "source": "https://github.com/code-and-craft-dev/Navigation-Bar-3",
+      "stars": 3,
+      "tags": [
+        "navbar",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/craft-navs/03-nav/index.html",
+        "css": null,
+        "js": "/craft-navs/03-nav/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/craft-navs/03-nav/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "craft-nav-04-nav",
+      "kind": "local",
+      "group": "craft-navs",
+      "groupLabel": "Code & Craft · Navbars",
+      "groupOrder": 1.6,
+      "stack": "html/css/js",
+      "category": "navbars",
+      "title": "Craft Nav · Radial Arc Navigation 🌸",
+      "blurb": "Code & Craft — A minimalist, physics-driven floating action button (FAB) that fans out 5 navigation nodes along an upper 180° semi-circular arc using pure trigonometry, shockw",
+      "preview": "/craft-navs/04-nav/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/craft-navs/04-nav/index.html",
+      "source": "https://github.com/code-and-craft-dev/Navigation-Bar-4",
+      "stars": 3,
+      "tags": [
+        "navbar",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/craft-navs/04-nav/index.html",
+        "css": null,
+        "js": "/craft-navs/04-nav/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/craft-navs/04-nav/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "craft-nav-05-nav",
+      "kind": "local",
+      "group": "craft-navs",
+      "groupLabel": "Code & Craft · Navbars",
+      "groupOrder": 1.6,
+      "stack": "html/css/js",
+      "category": "navbars",
+      "title": "Craft Nav · Liquid Gooey Dock Navigation",
+      "blurb": "Code & Craft — A physics-driven luxury bottom navigation dock featuring zero-gravity liquid droplet detachment, acoustic splashdown shockwaves, and floating hover tooltips.",
+      "preview": "/craft-navs/05-nav/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/craft-navs/05-nav/index.html",
+      "source": "https://github.com/code-and-craft-dev/Navigation-Bar-5",
+      "stars": 3,
+      "tags": [
+        "navbar",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/craft-navs/05-nav/index.html",
+        "css": null,
+        "js": "/craft-navs/05-nav/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/craft-navs/05-nav/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "craft-nav-06-nav",
+      "kind": "local",
+      "group": "craft-navs",
+      "groupLabel": "Code & Craft · Navbars",
+      "groupOrder": 1.6,
+      "stack": "html/css/js",
+      "category": "navbars",
+      "title": "Craft Nav · macOS / VisionOS 3D Magnetic Glass Dock",
+      "blurb": "Code & Craft — A physics-driven, luxury floating glass dock featuring 3D perspective gyro tilt, dynamic specular sheen reflection, and Apple macOS parabolic magnetic proximity",
+      "preview": "/craft-navs/06-nav/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/craft-navs/06-nav/index.html",
+      "source": "https://github.com/code-and-craft-dev/Navigation-Bar-6",
+      "stars": 3,
+      "tags": [
+        "navbar",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/craft-navs/06-nav/index.html",
+        "css": null,
+        "js": "/craft-navs/06-nav/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/craft-navs/06-nav/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "craft-nav-07-nav",
+      "kind": "local",
+      "group": "craft-navs",
+      "groupLabel": "Code & Craft · Navbars",
+      "groupOrder": 1.6,
+      "stack": "html/css/js",
+      "category": "navbars",
+      "title": "Craft Nav · Sliding Expanding Pill Navigation (Masterpiece Edition)",
+      "blurb": "Code & Craft — A luxury, physics-driven floating bottom navigation dock featuring 5 balanced tabs, liquid elastic stretch physics, layered glass optics, kinetic icon micro-cho",
+      "preview": "/craft-navs/07-nav/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/craft-navs/07-nav/index.html",
+      "source": "https://github.com/code-and-craft-dev/Navigation-Bar-7",
+      "stars": 3,
+      "tags": [
+        "navbar",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/craft-navs/07-nav/index.html",
+        "css": null,
+        "js": "/craft-navs/07-nav/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/craft-navs/07-nav/react-adapt.tsx"
+        ]
+      }
+    },
+    {
+      "id": "craft-nav-08-gooey",
+      "kind": "local",
+      "group": "craft-navs",
+      "groupLabel": "Code & Craft · Navbars",
+      "groupOrder": 1.6,
+      "stack": "html/css/js",
+      "category": "navbars",
+      "title": "Craft Nav · GooeyNav — Directional Liquid SDF",
+      "blurb": "Code & Craft — A tactile, physics-driven navigation bar featuring a WebGL2 signed distance field (SDF) shader, directional Bezier liquid droplets, spring-based pill transition",
+      "preview": "/craft-navs/08-gooey/index.html",
+      "previewMode": "iframe",
+      "liveUrl": "/craft-navs/08-gooey/index.html",
+      "source": "https://github.com/code-and-craft-dev/Navigation-Bar-8",
+      "stars": 2,
+      "tags": [
+        "navbar",
+        "gooey",
+        "webgl",
+        "code-and-craft"
+      ],
+      "files": {
+        "html": "/craft-navs/08-gooey/index.html",
+        "css": null,
+        "js": "/craft-navs/08-gooey/react-adapt.tsx",
+        "allCss": [],
+        "allJs": [
+          "/craft-navs/08-gooey/react-adapt.tsx"
+        ]
+      }
     }
   ],
   "meta": {
@@ -6587,10 +7072,12 @@
       "Components",
       "Backgrounds"
     ],
-    "premiumLogins": 11,
+    "premiumLogins": 20,
     "premiumLoginsPath": "/premium-logins/",
     "reactBitsSource": "/react-bits-src/",
     "similarCount": 12,
-    "mobileCount": 3
+    "mobileCount": 3,
+    "craftNavs": 7,
+    "craftNavsPath": "/craft-navs/"
   }
 }

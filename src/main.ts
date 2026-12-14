@@ -71,7 +71,15 @@ let activeCategory = 'all'
 let query = ''
 let favorites = new Set<string>()
 const codeCache = new Map<string, string>()
-const openGroups = new Set<string>(['all', 'favorites', 'copy-paste', 'premium-logins', 'similar', 'joe-reels'])
+const openGroups = new Set<string>([
+  'all',
+  'favorites',
+  'copy-paste',
+  'premium-logins',
+  'craft-navs',
+  'similar',
+  'joe-reels',
+])
 
 function esc(s: string) {
   return s

@@ -81,6 +81,88 @@ const demos = [
     stars: 3,
     handcrafted: true,
   },
+  // 12–20: Code & Craft imports — keep HTML via scripts/import-code-and-craft.mjs
+  {
+    slug: '12-liquid-glass',
+    title: 'Craft Login · Liquid Glass',
+    blurb: 'Code & Craft — frosted liquid glass dual-panel auth.',
+    tags: ['login', 'glass', 'code-and-craft'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-1',
+    stars: 4,
+    handcrafted: true,
+  },
+  {
+    slug: '13-coastal-teal',
+    title: 'Craft Login · Coastal Teal',
+    blurb: 'Code & Craft — dual-theme coastal teal ↔ sky blue split portal.',
+    tags: ['login', 'teal', 'code-and-craft'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-2',
+    stars: 4,
+    handcrafted: true,
+  },
+  {
+    slug: '14-imperial-emerald',
+    title: 'Craft Login · Imperial Emerald',
+    blurb: 'Code & Craft — emerald / champagne gold curtain auth.',
+    tags: ['login', 'emerald', 'code-and-craft'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-3',
+    stars: 5,
+    handcrafted: true,
+  },
+  {
+    slug: '15-midnight-archive',
+    title: 'Craft Login · Midnight Archive',
+    blurb: 'Code & Craft — wine/ivory editorial archival auth.',
+    tags: ['login', 'editorial', 'code-and-craft'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-4',
+    stars: 5,
+    handcrafted: true,
+  },
+  {
+    slug: '16-matte-plum',
+    title: 'Craft Login · Matte Plum',
+    blurb: 'Code & Craft — matte plum diagonal curtain portal.',
+    tags: ['login', 'plum', 'code-and-craft'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-5',
+    stars: 6,
+    handcrafted: true,
+  },
+  {
+    slug: '17-atelier-member',
+    title: 'Craft Login · Atelier Member',
+    blurb: 'Code & Craft — atelier member entry auth.',
+    tags: ['login', 'atelier', 'code-and-craft'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-6',
+    stars: 5,
+    handcrafted: true,
+  },
+  {
+    slug: '18-afterglow',
+    title: 'Craft Login · The Afterglow',
+    blurb: 'Code & Craft — plum/amber afterglow auth.',
+    tags: ['login', 'amber', 'code-and-craft'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-8',
+    stars: 3,
+    handcrafted: true,
+  },
+  {
+    slug: '19-monolith',
+    title: 'Craft Login · Monolith',
+    blurb: 'Code & Craft — architectural three-column monolith auth.',
+    tags: ['login', 'monolith', 'code-and-craft'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-9',
+    stars: 3,
+    handcrafted: true,
+  },
+  {
+    slug: '20-shattered-neoglass',
+    title: 'Craft Login · Shattered Neoglass',
+    blurb: 'Code & Craft — fractured-glass sculpture auth.',
+    tags: ['login', 'neoglass', 'code-and-craft'],
+    source: 'https://github.com/code-and-craft-dev/Login-Page-10',
+    stars: 1,
+    handcrafted: true,
+  },
 ]
 
 function shell(title, bodyCss, bodyHtml, extraJs = '') {
@@ -737,6 +819,7 @@ export function LoginScreen() {
 // Patch catalog.json
 const catalogPath = path.join(root, 'public', 'catalog.json')
 const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'))
+// Preserve craft-navs and other non-premium-login items; replace premium-login-* from this script
 catalog.items = [
   ...catalog.items.filter((i) => !String(i.id).startsWith('premium-login-')),
   ...items,

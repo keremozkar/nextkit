@@ -26,6 +26,11 @@
       "order": 1.5
     },
     {
+      "id": "craft-navs",
+      "label": "Code & Craft · Navbars",
+      "order": 1.6
+    },
+    {
       "id": "mobile",
       "label": "Mobil · React Native",
       "order": 2

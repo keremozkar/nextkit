@@ -52,7 +52,11 @@ export type Section = { id: string; label: string; groupIds: string[] }
 
 export const GROUP_SECTIONS: Section[] = [
   { id: 'you', label: 'Senin alanın', groupIds: ['favorites', 'all'] },
-  { id: 'kits', label: 'Motion & Auth', groupIds: ['copy-paste', 'premium-logins', 'similar'] },
+  {
+    id: 'kits',
+    label: 'Motion & Auth',
+    groupIds: ['copy-paste', 'premium-logins', 'craft-navs', 'similar'],
+  },
   { id: 'joe', label: 'Joe Harrison', groupIds: ['joe-reels', 'joe-css', 'joe-sidebars', 'joe-es6', 'joe-js'] },
   { id: 'mobile', label: 'Mobil', groupIds: ['mobile'] },
 ]

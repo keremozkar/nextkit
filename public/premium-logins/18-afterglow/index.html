@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Afterglow — Minimal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px 16px;
+      font-family: "Manrope", system-ui, sans-serif;
+      color: #29242A;
+      background: #F3EFE7;
+    }
+    .card {
+      --lx: 48%;
+      --ly: 48%;
+      width: 100%;
+      max-width: 920px;
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 52fr 48fr;
+      border-radius: 20px;
+      border: 1px solid #DDD6CA;
+      overflow: hidden;
+      background: #F3EFE7;
+      box-shadow: 0 24px 56px -24px rgba(41, 36, 42, 0.16);
+    }
+    .visual {
+      position: relative;
+      padding: 36px 38px;
+      background: #30232F;
+      color: #F3EFE7;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .wash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 90% 75% at var(--lx) var(--ly), rgba(217, 169, 108, 0.24), transparent 72%);
+    }
+    .kicker {
+      position: relative;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #EACB9E;
+    }
+    .pass {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(64, 49, 62, 0.72), rgba(42, 30, 41, 0.85));
+      border: 1px solid rgba(234, 203, 158, 0.22);
+      overflow: hidden;
+    }
+    .pass-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(240px circle at var(--lx) var(--ly), rgba(234, 203, 158, 0.18), transparent 68%);
+    }
+    .pass-row {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(243, 239, 231, 0.65);
+    }
+    .pass-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 169, 108, 0.3);
+      color: #EACB9E;
+    }
+    .pass-name {
+      position: relative;
+      margin: 20px 0 16px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 20px;
+      color: #FFFFFF;
+    }
+    .pass-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D9A96C;
+    }
+    .visual h2 {
+      position: relative;
+      margin: 0 0 8px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 30px;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+    .visual p {
+      position: relative;
+      margin: 0;
+      font-size: 14.5px;
+      color: rgba(243, 239, 231, 0.78);
+    }
+    .auth {
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .box {
+      width: 100%;
+      max-width: 370px;
+    }
+    .tabs {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      background: #EAE4D8;
+      border: 1px solid #DDD6CA;
+    }
+    .tab {
+      border: 0;
+      border-radius: 7px;
+      padding: 7px 14px;
+      background: transparent;
+      font: 600 12.5px "Manrope", sans-serif;
+      color: #5A535B;
+      cursor: pointer;
+    }
+    .tab.is-active {
+      background: #FFFFFF;
+      color: #29242A;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .desc {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #5A535B;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      height: 44px;
+      margin-bottom: 12px;
+      padding: 0 13px;
+      border: 1px solid #DDD6CA;
+      border-radius: 9px;
+      background: #FCFBF8;
+      color: #29242A;
+      font: 500 14.5px "Manrope", sans-serif;
+    }
+    input:focus {
+      outline: none;
+      border-color: #D9A96C;
+      box-shadow: 0 0 0 3px rgba(217, 169, 108, 0.22);
+    }
+    input:-webkit-autofill {
+      -webkit-text-fill-color: #29242A;
+      -webkit-box-shadow: 0 0 0 1000px #FCFBF8 inset;
+      transition: background-color 999999s ease-in-out 0s;
+    }
+    .field[hidden], .success[hidden], .form-wrap[hidden] {
+      display: none;
+    }
+    .status {
+      min-height: 18px;
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #66866D;
+    }
+    .status.is-err {
+      color: #B75D56;
+    }
+    .btn {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 10px;
+      background: #30232F;
+      color: #FFFFFF;
+      font: 600 15px "Manrope", sans-serif;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      margin-top: 12px;
+      background: none;
+      border: 0;
+      padding: 0;
+      font: 600 13px "Manrope", sans-serif;
+      color: #5A535B;
+      cursor: pointer;
+    }
+    @media (max-width: 767px) {
+      .card {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .pass {
+        display: none;
+      }
+      .visual {
+        padding: 24px 20px;
+        gap: 16px;
+      }
+      .auth {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="card" id="card">
+    <aside class="visual" id="visual">
+      <div class="wash"></div>
+      <span class="kicker">THE AFTERGLOW EXPERIENCE</span>
+      <div class="pass">
+        <div class="pass-sheen"></div>
+        <div class="pass-row"><span>AFTERGLOW</span><span class="pass-badge" id="passStatus">MEMBER ACCESS</span></div>
+        <p class="pass-name" id="passName">Private Member</p>
+        <div class="pass-row"><span>EDITION 08</span><span class="pass-dot"></span></div>
+      </div>
+      <div>
+        <h2>A quieter way to begin.</h2>
+        <p>Designed around the moments that matter.</p>
+      </div>
+    </aside>
+    <div class="auth">
+      <div class="box">
+        <div class="form-wrap" id="formWrap">
+          <div class="tabs" id="tabs">
+            <button type="button" class="tab is-active" data-mode="signin">Sign In</button>
+            <button type="button" class="tab" data-mode="signup">Create Account</button>
+          </div>
+          <h1 id="heading">Sign in to continue.</h1>
+          <p class="desc" id="desc">Enter your details to access your account.</p>
+          <form id="form" novalidate>
+            <div class="field" id="nameField" hidden>
+              <label for="name">Full name</label>
+              <input id="name" type="text" placeholder="Clara Vance" disabled />
+            </div>
+            <label for="email">Email address</label>
+            <input id="email" type="email" placeholder="clara@afterglow.co" required />
+            <div class="field" id="pwField">
+              <label for="pw">Password</label>
+              <input id="pw" type="password" placeholder="Enter your password" required />
+            </div>
+            <div class="field" id="confirmField" hidden>
+              <label for="confirm">Confirm password</label>
+              <input id="confirm" type="password" placeholder="Re-enter your password" disabled />
+            </div>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn" id="submitBtn">Sign In →</button>
+          </form>
+          <button type="button" class="btn-ghost" id="forgotBtn">Forgot password?</button>
+        </div>
+        <div class="success" id="successWrap" hidden>
+          <h1>You're all set.</h1>
+          <p class="desc" id="successNote">Your next chapter starts here.</p>
+          <button type="button" class="btn" id="resetBtn">Return to Sign In</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const card = document.getElementById("card");
+      const visual = document.getElementById("visual");
+      const formWrap = document.getElementById("formWrap");
+      const successWrap = document.getElementById("successWrap");
+      const nameField = document.getElementById("nameField");
+      const pwField = document.getElementById("pwField");
+      const confirmField = document.getElementById("confirmField");
+      const nameEl = document.getElementById("name");
+      const emailEl = document.getElementById("email");
+      const pwEl = document.getElementById("pw");
+      const confirmEl = document.getElementById("confirm");
+      const statusEl = document.getElementById("status");
+      const passStatus = document.getElementById("passStatus");
+      const passName = document.getElementById("passName");
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let mode = "signin";
+
+      function setMode(next) {
+        mode = next;
+        const isUp = mode === "signup";
+        const isForgot = mode === "forgot";
+        const isDone = mode === "success";
+        formWrap.hidden = isDone;
+        successWrap.hidden = !isDone;
+        nameField.hidden = !isUp;
+        confirmField.hidden = !isUp;
+        pwField.hidden = isForgot;
+        nameEl.disabled = !isUp;
+        confirmEl.disabled = !isUp;
+        pwEl.disabled = isForgot;
+        pwEl.value = "";
+        confirmEl.value = "";
+        statusEl.textContent = "";
+        statusEl.classList.remove("is-err");
+        document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("is-active", t.dataset.mode === mode));
+        document.getElementById("tabs").hidden = isForgot;
+        document.getElementById("forgotBtn").textContent = isForgot ? "Back to sign in" : "Forgot password?";
+        const titles = { signin: "Sign in to continue.", signup: "Create your space.", forgot: "Let's get you back." };
+        const btns = { signin: "Sign In →", signup: "Create Account →", forgot: "Send Reset Link →" };
+        const badges = { signin: "MEMBER ACCESS", signup: "NEW EDITION", forgot: "RECOVERY", success: "CONFIRMED" };
+        if (titles[mode]) document.getElementById("heading").textContent = titles[mode];
+        if (btns[mode]) document.getElementById("submitBtn").textContent = btns[mode];
+        passStatus.textContent = badges[mode];
+      }
+
+      visual.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = visual.getBoundingClientRect();
+        card.style.setProperty("--lx", (20 + ((e.clientX - r.left) / r.width) * 60).toFixed(1) + "%");
+        card.style.setProperty("--ly", (20 + ((e.clientY - r.top) / r.height) * 60).toFixed(1) + "%");
+      });
+
+      [nameEl, emailEl].forEach((el) => el.addEventListener("input", () => {
+        passName.textContent = (mode === "signup" && nameEl.value.trim()) || emailEl.value.trim().split("@")[0] || "Private Member";
+      }));
+
+      document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => setMode(t.dataset.mode)));
+      document.getElementById("forgotBtn").addEventListener("click", () => setMode(mode === "forgot" ? "signin" : "forgot"));
+      document.getElementById("resetBtn").addEventListener("click", () => setMode("signin"));
+
+      document.getElementById("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        statusEl.classList.remove("is-err");
+        const email = emailEl.value.trim().toLowerCase();
+        if (mode === "signup" && nameEl.value.trim().length < 2) {
+          statusEl.textContent = "Please enter your full name.";
+          statusEl.classList.add("is-err");
+          return;
+        }
+        if (!emailRe.test(email)) {
+          statusEl.textContent = "Please enter a valid email address.";
+          statusEl.classList.add("is-err");
+          return;
+        }
+        if (mode !== "forgot" && pwEl.value.length < (mode === "signup" ? 8 : 1)) {
+          statusEl.textContent = mode === "signup" ? "Password must be at least 8 characters." : "Please enter your password.";
+          statusEl.classList.add("is-err");
+          return;
+        }
+        if (mode === "signup" && confirmEl.value !== pwEl.value) {
+          statusEl.textContent = "Passwords do not match.";
+          statusEl.classList.add("is-err");
+          return;
+        }
+        if (mode === "forgot") {
+          statusEl.textContent = `Demo: reset link simulated for ${email}.`;
+          return;
+        }
+        document.getElementById("successNote").textContent = `Frontend demo: ${mode} validated for ${email} (no backend connected).`;
+        setMode("success");
+      });
+
+      setMode("signin");
+    })();
+  </script>
+</body>
+</html>

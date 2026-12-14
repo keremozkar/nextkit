@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vision Liquid Glass Auth Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Design Tokens */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f4f2ee;
+      --dot: rgba(41, 37, 36, 0.08);
+      --glass: rgba(255, 255, 255, 0.65);
+      --border: rgba(255, 255, 255, 0.9);
+      --curtain: linear-gradient(135deg, rgba(255, 68, 88, 0.88), rgba(225, 29, 72, 0.92) 50%, rgba(159, 18, 57, 0.95));
+      --accent: #ff385c;
+      --accent-glow: rgba(255, 56, 92, 0.28);
+      --text: #18181b;
+      --muted: #71717a;
+      --spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --slide: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg) radial-gradient(var(--dot) 1.2px, transparent 1.2px) 0 0 / 24px 24px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Refraction Blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      pointer-events: none;
+      animation: float 16s infinite alternate ease-in-out;
+    }
+
+    .blob-1 {
+      width: 460px;
+      height: 460px;
+      top: 8%;
+      left: 12%;
+      background: radial-gradient(circle, rgba(255, 75, 110, 0.38), rgba(251, 146, 60, 0.18) 70%, transparent);
+    }
+
+    .blob-2 {
+      width: 440px;
+      height: 440px;
+      bottom: 10%;
+      right: 14%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.32), rgba(59, 130, 246, 0.18) 70%, transparent);
+      animation-delay: -8s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate(0, 0);
+      }
+      100% {
+        transform: translate(55px, 35px) scale(1.08);
+      }
+    }
+
+    /* Master Glass Auth Card */
+    .auth-card {
+      position: relative;
+      width: 880px;
+      max-width: 92vw;
+      min-height: 540px;
+      border-radius: 36px;
+      background: var(--glass);
+      backdrop-filter: blur(36px) saturate(190%);
+      -webkit-backdrop-filter: blur(36px) saturate(190%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      box-shadow: 
+        0 35px 70px -15px rgba(24, 24, 27, 0.13),
+        0 12px 24px -6px rgba(24, 24, 27, 0.05),
+        inset 0 1px 2px #ffffff;
+    }
+
+    .top-rim {
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+      z-index: 12;
+    }
+
+    /* Form Panels & Motion */
+    .form-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 50px;
+      transition: transform 0.7s var(--slide);
+      z-index: 2;
+    }
+
+    .sign-in-box {
+      z-index: 3;
+    }
+
+    .sign-up-box {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .auth-card.active .sign-in-box {
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .auth-card.active .sign-up-box {
+      transform: translateX(100%);
+      opacity: 1;
+      pointer-events: all;
+      z-index: 5;
+    }
+
+    /* Staggered entrance via CSS variable --i */
+    .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s var(--spring), transform 0.5s var(--spring);
+    }
+
+    .sign-up-box .stagger-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: none;
+    }
+
+    .auth-card.active .sign-up-box .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.55s var(--spring), transform 0.55s var(--spring);
+      transition-delay: calc(var(--i, 1) * 0.06s + 0.12s);
+    }
+
+    .sign-in-box .stagger-item {
+      transition-delay: calc(var(--i, 1) * 0.06s + 0.12s);
+    }
+
+    .auth-card.active .sign-in-box .stagger-item {
+      opacity: 0;
+      transform: translateY(-16px);
+      transition: none;
+    }
+
+    /* Typography, Badge & Social Buttons */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    h2 {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.6px;
+      margin-bottom: 6px;
+    }
+
+    p.subtext {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .social-dock {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .social-chip {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #27272a;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03), inset 0 1px 1px #ffffff;
+      transition: all 0.25s var(--spring);
+    }
+
+    .social-chip:hover {
+      background: #ffffff;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      color: #000000;
+    }
+
+    .social-chip svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a1a1aa;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(41, 37, 36, 0.1);
+    }
+
+    /* Inputs Architecture */
+    .field-box {
+      width: 100%;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .input-inner {
+      width: 100%;
+      height: 48px;
+      padding: 0 42px 0 44px;
+      border-radius: 15px;
+      border: 1.2px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.72);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: all 0.25s var(--spring);
+    }
+
+    .input-inner::placeholder {
+      color: #a1a1aa;
+      font-weight: 400;
+    }
+
+    .input-inner:focus {
+      background: #ffffff;
+      border-color: rgba(255, 56, 92, 0.6);
+      box-shadow: 0 0 0 4px var(--accent-glow), 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .field-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: #a1a1aa;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+
+    .input-inner:focus ~ .field-icon {
+      color: var(--accent);
+    }
+
+    .pwd-toggle-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #a1a1aa;
+      padding: 4px;
+      display: flex;
+    }
+
+    .pwd-toggle-btn:hover {
+      color: var(--text);
+    }
+
+    .pwd-toggle-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    .meta-actions {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 0 18px;
+      font-size: 12px;
+    }
+
+    .remember-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .remember-label input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .forgot-link:hover {
+      color: var(--accent);
+    }
+
+    /* Primary CTA Button */
+    .btn-action {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ff385c, #e00b41);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 24px -5px rgba(224, 11, 65, 0.42);
+      transition: all 0.25s var(--spring);
+    }
+
+    .btn-action::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.75s ease;
+    }
+
+    .btn-action:hover::after {
+      left: 140%;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -5px rgba(224, 11, 65, 0.52);
+    }
+
+    /* Sliding Liquid Glass Curtain */
+    .curtain-shell {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      transition: transform 0.7s var(--slide);
+      z-index: 10;
+      border-radius: 36px;
+    }
+
+    .auth-card.active .curtain-shell {
+      transform: translateX(-100%);
+    }
+
+    .curtain-body {
+      position: relative;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      background: var(--curtain);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      display: flex;
+      transition: transform 0.7s var(--slide);
+      box-shadow: 
+        inset 0 1px 3px rgba(255, 255, 255, 0.6),
+        inset 0 0 35px rgba(255, 255, 255, 0.15);
+    }
+
+    .auth-card.active .curtain-body {
+      transform: translateX(50%);
+    }
+
+    .curtain-view {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 50px;
+      text-align: center;
+      transition: transform 0.7s var(--slide);
+    }
+
+    .view-left {
+      transform: translateX(-20%);
+    }
+
+    .auth-card.active .view-left {
+      transform: translateX(0);
+    }
+
+    .view-right {
+      right: 0;
+      transform: translateX(0);
+    }
+
+    .auth-card.active .view-right {
+      transform: translateX(20%);
+    }
+
+    .curtain-view h2 {
+      color: #ffffff;
+      font-size: 32px;
+      letter-spacing: -0.7px;
+      margin-bottom: 12px;
+    }
+
+    .curtain-view p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 30px;
+      max-width: 300px;
+    }
+
+    .btn-ghost {
+      height: 48px;
+      padding: 0 34px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(16px);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.25s var(--spring);
+    }
+
+    .btn-ghost:hover {
+      background: #ffffff;
+      color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable SVG Sprites -->
+  <svg style="display: none;">
+    <symbol id="icon-google" viewBox="0 0 24 24">
+      <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/>
+    </symbol>
+    <symbol id="icon-apple" viewBox="0 0 24 24">
+      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.98.6-2.61 1.34-.55.63-.99 1.65-.86 2.64 1 .08 2-.43 2.55-1.13z"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect width="20" height="16" x="2" y="4" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect width="18" height="11" x="3" y="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <!-- Ambient Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- Master Glass Auth Card -->
+  <div class="auth-card" id="authCard">
+    <div class="top-rim"></div>
+
+    <!-- Sign In Panel -->
+    <div class="form-wrapper sign-in-box">
+      <span class="badge stagger-item" style="--i: 1;">Vision Portal</span>
+      <h2 class="stagger-item" style="--i: 1;">Welcome Back</h2>
+      <p class="subtext stagger-item" style="--i: 2;">Enter your credentials to securely enter your workspace</p>
+      
+      <div class="social-dock stagger-item" style="--i: 2;">
+        <button class="social-chip" title="Google"><svg><use href="#icon-google"/></svg></button>
+        <button class="social-chip" title="Apple"><svg><use href="#icon-apple"/></svg></button>
+        <button class="social-chip" title="GitHub"><svg><use href="#icon-github"/></svg></button>
+      </div>
+
+      <div class="divider stagger-item" style="--i: 2;">or continue with email</div>
+
+      <div class="field-box stagger-item" style="--i: 3;">
+        <input type="email" class="input-inner" placeholder="alex@company.com" required>
+        <svg class="field-icon"><use href="#icon-mail"/></svg>
+      </div>
+
+      <div class="field-box stagger-item" style="--i: 4;">
+        <input type="password" class="input-inner password-field" placeholder="Enter password" required>
+        <svg class="field-icon"><use href="#icon-lock"/></svg>
+        <button type="button" class="pwd-toggle-btn" title="Toggle password">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <div class="meta-actions stagger-item" style="--i: 4;">
+        <label class="remember-label">
+          <input type="checkbox" checked>
+          <span>Remember me</span>
+        </label>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button class="btn-action stagger-item" style="--i: 5;" type="button">Sign In to Dashboard</button>
+    </div>
+
+    <!-- Sign Up Panel -->
+    <div class="form-wrapper sign-up-box">
+      <span class="badge stagger-item" style="--i: 1;">Get Started</span>
+      <h2 class="stagger-item" style="--i: 1;">Create Account</h2>
+      <p class="subtext stagger-item" style="--i: 2;">Step into the future of interactive interface design</p>
+      
+      <div class="social-dock stagger-item" style="--i: 2;">
+        <button class="social-chip" title="Google"><svg><use href="#icon-google"/></svg></button>
+        <button class="social-chip" title="Apple"><svg><use href="#icon-apple"/></svg></button>
+        <button class="social-chip" title="GitHub"><svg><use href="#icon-github"/></svg></button>
+      </div>
+
+      <div class="field-box stagger-item" style="--i: 3;">
+        <input type="text" class="input-inner" placeholder="Alex Rivers" required>
+        <svg class="field-icon"><use href="#icon-user"/></svg>
+      </div>
+
+      <div class="field-box stagger-item" style="--i: 4;">
+        <input type="email" class="input-inner" placeholder="alex@company.com" required>
+        <svg class="field-icon"><use href="#icon-mail"/></svg>
+      </div>
+
+      <div class="field-box stagger-item" style="--i: 5;">
+        <input type="password" class="input-inner password-field" placeholder="Create robust password" required>
+        <svg class="field-icon"><use href="#icon-lock"/></svg>
+        <button type="button" class="pwd-toggle-btn" title="Toggle password">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <button class="btn-action stagger-item" style="--i: 6; margin-top: 10px;" type="button">Create Free Account</button>
+    </div>
+
+    <!-- Sliding Liquid Glass Curtain -->
+    <div class="curtain-shell">
+      <div class="curtain-body">
+        <div class="curtain-view view-left">
+          <h2>Welcome Back!</h2>
+          <p>To stay synchronized with your projects and team, please connect with your personal account.</p>
+          <button class="btn-ghost" id="signInTrigger">Sign In</button>
+        </div>
+        <div class="curtain-view view-right">
+          <h2>Hello, Friend!</h2>
+          <p>Enter your details and begin your creative adventure with our cloud design ecosystem.</p>
+          <button class="btn-ghost" id="signUpTrigger">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const card = document.getElementById('authCard');
+    const signUpTrigger = document.getElementById('signUpTrigger');
+    const signInTrigger = document.getElementById('signInTrigger');
+
+    const eyeSvg = `
+      <svg viewBox="0 0 24 24">
+        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    `;
+
+    const eyeSlashSvg = `
+      <svg viewBox="0 0 24 24">
+        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+        <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+        <line x1="2" x2="22" y1="2" y2="22"/>
+      </svg>
+    `;
+
+    // 1. Sliding Panel State Switch
+    signUpTrigger.addEventListener('click', () => {
+      card.classList.add('active');
+    });
+
+    signInTrigger.addEventListener('click', () => {
+      card.classList.remove('active');
+    });
+
+    // 2. Interactive Password Visibility Toggle
+    document.querySelectorAll('.pwd-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = btn.closest('.field-box').querySelector('.password-field');
+        const isShowing = input.type === 'text';
+
+        input.type = isShowing ? 'password' : 'text';
+        btn.innerHTML = isShowing ? eyeSvg : eyeSlashSvg;
+      });
+    });
+  </script>
+</body>
+</html>
